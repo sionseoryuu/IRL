@@ -1,0 +1,17 @@
+api: yes
+apiAddress: :9997
+rtsp: no
+rtmp: no
+hls: no
+webrtc: yes
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+srt: yes
+srtAddress: :8890
+# Semua aksi, termasuk API, diperiksa oleh aplikasi web.
+authMethod: http
+authHTTPExclude: []
+pathDefaults:
+  overridePublisher: no
+paths:
+  "~^live/[0-9a-f-]{36}$":

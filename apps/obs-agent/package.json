@@ -1,0 +1,1 @@
+{"name":"obs-agent","private":true,"type":"module","scripts":{"start":"node --env-file=.env agent.mjs"},"dependencies":{"obs-websocket-js":"^5.0.6"}}

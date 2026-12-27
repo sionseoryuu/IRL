@@ -1,0 +1,5 @@
+{$MEDIA_DOMAIN} {
+	@whip path /live/*/whip /live/*/whip/*
+	reverse_proxy @whip mediamtx:8889
+	reverse_proxy /v3/* mediamtx:9997
+}

@@ -1,0 +1,35 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1
+    restart: unless-stopped
+    ports: ["8890:8890/udp", "8189:8189/udp"]
+    volumes: ["./mediamtx.yml:/mediamtx.yml:ro"]
+    environment:
+      MTX_WEBRTCADDITIONALHOSTS: ${MEDIA_DOMAIN:?}
+      MTX_AUTHHTTPADDRESS: ${APP_URL:?}/api/v1/ingest/auth?key=${INGEST_SECRET:?}
+      MTX_PATHDEFAULTS_SRTPUBLISHPASSPHRASE: ${SRT_PASSPHRASE:?}
+      MTX_PATHDEFAULTS_SRTREADPASSPHRASE: ${SRT_PASSPHRASE:?}
+  collector:
+    image: node:22-alpine
+    restart: unless-stopped
+    command: node /collector.mjs
+    volumes: ["./collector.mjs:/collector.mjs:ro"]
+    environment:
+      APP_URL: ${APP_URL:?}
+      INGEST_SECRET: ${INGEST_SECRET:?}
+      API_PASS: ${API_PASS:?}
+  srtla:
+    profiles: ["bonding"]
+    build: ../bonding-gateway
+    restart: unless-stopped
+    command: ["--srtla_port", "5000", "--srt_hostname", "mediamtx", "--srt_port", "8890"]
+    ports: ["5000:5000/udp"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      MEDIA_DOMAIN: ${MEDIA_DOMAIN:?}
+    volumes: ["caddy_data:/data", "./Caddyfile:/etc/caddy/Caddyfile:ro"]
+volumes:
+  caddy_data:
