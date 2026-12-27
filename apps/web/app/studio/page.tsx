@@ -85,7 +85,7 @@ export default function Studio() {
     }
   }
 
-  const apply = (c: object) => media.current?.getVideoTracks()[0].applyConstraints({ advanced: [c] }).catch(() => setError("Kamera menolak pengaturan ini."));
+  const apply = (c: object) => media.current?.getVideoTracks()[0].applyConstraints({ advanced: [c as MediaTrackConstraintSet] }).catch(() => setError("Kamera menolak pengaturan ini."));
 
   async function connect(target: Target, token: number, attempt = 0) {
     try {
